@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Quill Rich Editor with Outlook Fonts</title>
+  <link href="https://cdn.quilljs.com/1.3.7/quill.snow.css" rel="stylesheet">
+  <style>
+    #toolbar {
+      border: 1px solid #ccc;
+      padding: 5px;
+      margin-bottom: 5px;
+    }
+    #editor {
+      height: 300px;
+      border: 1px solid #ccc;
+    }
+    
+    .ql-snow .ql-font-aptos { font-family: "Aptos", sans-serif; }
+    .ql-snow .ql-font-arial { font-family: "Arial", sans-serif; }
+    .ql-snow .ql-font-arial-black { font-family: "Arial Black", sans-serif; }
+    .ql-snow .ql-font-calibri { font-family: "Calibri", sans-serif; }
+    .ql-snow .ql-font-comic-sans-ms { font-family: "Comic Sans MS", cursive; }
+    .ql-snow .ql-font-consolas { font-family: "Consolas", monospace; }
+    .ql-snow .ql-font-courier-new { font-family: "Courier New", monospace; }
+    .ql-snow .ql-font-georgia { font-family: "Georgia", serif; }
+    .ql-snow .ql-font-impact { font-family: "Impact", sans-serif; }
+    .ql-snow .ql-font-segoe-ui { font-family: "Segoe UI", sans-serif; }
+    .ql-snow .ql-font-sitka-text { font-family: "Sitka Text", serif; }
+    .ql-snow .ql-font-tahoma { font-family: "Tahoma", sans-serif; }
+    .ql-snow .ql-font-times-new-roman { font-family: "Times New Roman", serif; }
+    .ql-snow .ql-font-trebuchet-ms { font-family: "Trebuchet MS", sans-serif; }
+    .ql-snow .ql-font-verdana { font-family: "Verdana", sans-serif; }
+
+    .ql-editor li:has(.ql-size-small) { font-size: 0.75em; }
+    .ql-editor li:has(.ql-size-large) { font-size: 1.5em; }
+    .ql-editor li:has(.ql-size-huge) { font-size: 2.5em; }
+    .ql-editor li .ql-size-small,
+    .ql-editor li .ql-size-large,
+    .ql-editor li .ql-size-huge {
+      font-size: inherit;
+    }
+    
+    .ql-editor li:has(.ql-font-aptos) { font-family: "Aptos", sans-serif; }
+    .ql-editor li:has(.ql-font-arial) { font-family: "Arial", sans-serif; }
+    .ql-editor li:has(.ql-font-arial-black) { font-family: "Arial Black", sans-serif; }
+    .ql-editor li:has(.ql-font-calibri) { font-family: "Calibri", sans-serif; }
+    .ql-editor li:has(.ql-font-comic-sans-ms) { font-family: "Comic Sans MS", cursive; }
+    .ql-editor li:has(.ql-font-consolas) { font-family: "Consolas", monospace; }
+    .ql-editor li:has(.ql-font-courier-new) { font-family: "Courier New", monospace; }
+    .ql-editor li:has(.ql-font-georgia) { font-family: "Georgia", serif; }
+    .ql-editor li:has(.ql-font-impact) { font-family: "Impact", sans-serif; }
+    .ql-editor li:has(.ql-font-segoe-ui) { font-family: "Segoe UI", sans-serif; }
+    .ql-editor li:has(.ql-font-sitka-text) { font-family: "Sitka Text", serif; }
+    .ql-editor li:has(.ql-font-tahoma) { font-family: "Tahoma", sans-serif; }
+    .ql-editor li:has(.ql-font-times-new-roman) { font-family: "Times New Roman", serif; }
+    .ql-editor li:has(.ql-font-trebuchet-ms) { font-family: "Trebuchet MS", sans-serif; }
+    .ql-editor li:has(.ql-font-verdana) { font-family: "Verdana", sans-serif; }
+    
+    .ql-editor ol:has(.ql-font-aptos), .ql-editor ul:has(.ql-font-aptos) { font-family: "Aptos", sans-serif; }
+    .ql-editor ol:has(.ql-font-arial), .ql-editor ul:has(.ql-font-arial) { font-family: "Arial", sans-serif; }
+    .ql-editor ol:has(.ql-font-arial-black), .ql-editor ul:has(.ql-font-arial-black) { font-family: "Arial Black", sans-serif; }
+    .ql-editor ol:has(.ql-font-calibri), .ql-editor ul:has(.ql-font-calibri) { font-family: "Calibri", sans-serif; }
+    .ql-editor ol:has(.ql-font-comic-sans-ms), .ql-editor ul:has(.ql-font-comic-sans-ms) { font-family: "Comic Sans MS", cursive; }
+    .ql-editor ol:has(.ql-font-consolas), .ql-editor ul:has(.ql-font-consolas) { font-family: "Consolas", monospace; }
+    .ql-editor ol:has(.ql-font-courier-new), .ql-editor ul:has(.ql-font-courier-new) { font-family: "Courier New", monospace; }
+    .ql-editor ol:has(.ql-font-georgia), .ql-editor ul:has(.ql-font-georgia) { font-family: "Georgia", serif; }
+    .ql-editor ol:has(.ql-font-impact), .ql-editor ul:has(.ql-font-impact) { font-family: "Impact", sans-serif; }
+    .ql-editor ol:has(.ql-font-segoe-ui), .ql-editor ul:has(.ql-font-segoe-ui) { font-family: "Segoe UI", sans-serif; }
+    .ql-editor ol:has(.ql-font-sitka-text), .ql-editor ul:has(.ql-font-sitka-text) { font-family: "Sitka Text", serif; }
+    .ql-editor ol:has(.ql-font-tahoma), .ql-editor ul:has(.ql-font-tahoma) { font-family: "Tahoma", sans-serif; }
+    .ql-editor ol:has(.ql-font-times-new-roman), .ql-editor ul:has(.ql-font-times-new-roman) { font-family: "Times New Roman", serif; }
+    .ql-editor ol:has(.ql-font-trebuchet-ms), .ql-editor ul:has(.ql-font-trebuchet-ms) { font-family: "Trebuchet MS", sans-serif; }
+    .ql-editor ol:has(.ql-font-verdana), .ql-editor ul:has(.ql-font-verdana) { font-family: "Verdana", sans-serif; }
+    
+    .ql-editor li [class^="ql-font-"] {
+      font-family: inherit;
+    }
+    
+    /* Part 4: Inherit font from parent list items for new empty list items */
+    .ql-editor ol, .ql-editor ul {
+      font-family: inherit;
+    }
+    .ql-editor li {
+      font-family: inherit;
+    }
+    
+    .ql-snow .ql-picker.ql-font .ql-picker-label[data-value=aptos]::before,
+    .ql-snow .ql-picker.ql-font .ql-picker-item[data-value=aptos]::before {
+      content: 'Aptos';
+      font-family: 'Aptos', sans-serif;
+    }
+    .ql-snow .ql-picker.ql-font .ql-picker-label[data-value=arial]::before,
+    .ql-snow .ql-picker.ql-font .ql-picker-item[data-value=arial]::before {
+      content: 'Arial';
+      font-family: 'Arial', sans-serif;
+    }
+    .ql-snow .ql-picker.ql-font .ql-picker-label[data-value=arial-black]::before,
+    .ql-snow .ql-picker.ql-font .ql-picker-item[data-value=arial-black]::before {
+      content: 'Arial Black';
+      font-family: 'Arial Black', sans-serif;
+    }
+    .ql-snow .ql-picker.ql-font .ql-picker-label[data-value=calibri]::before,
+    .ql-snow .ql-picker.ql-font .ql-picker-item[data-value=calibri]::before {
+      content: 'Calibri';
+      font-family: 'Calibri', sans-serif;
+    }
+    .ql-snow .ql-picker.ql-font .ql-picker-label[data-value=comic-sans-ms]::before,
+    .ql-snow .ql-picker.ql-font .ql-picker-item[data-value=comic-sans-ms]::before {
+      content: 'Comic Sans MS';
+      font-family: 'Comic Sans MS', cursive;
+    }
+    .ql-snow .ql-picker.ql-font .ql-picker-label[data-value=consolas]::before,
+    .ql-snow .ql-picker.ql-font .ql-picker-item[data-value=consolas]::before {
+      content: 'Consolas';
+      font-family: 'Consolas', monospace;
+    }
+    .ql-snow .ql-picker.ql-font .ql-picker-label[data-value=courier-new]::before,
+    .ql-snow .ql-picker.ql-font .ql-picker-item[data-value=courier-new]::before {
+      content: 'Courier New';
+      font-family: 'Courier New', monospace;
+    }
+    .ql-snow .ql-picker.ql-font .ql-picker-label[data-value=georgia]::before,
+    .ql-snow .ql-picker.ql-font .ql-picker-item[data-value=georgia]::before {
+      content: 'Georgia';
+      font-family: 'Georgia', serif;
+    }
+    .ql-snow .ql-picker.ql-font .ql-picker-label[data-value=impact]::before,
+    .ql-snow .ql-picker.ql-font .ql-picker-item[data-value=impact]::before {
+      content: 'Impact';
+      font-family: 'Impact', sans-serif;
+    }
+    .ql-snow .ql-picker.ql-font .ql-picker-label[data-value=segoe-ui]::before,
+    .ql-snow .ql-picker.ql-font .ql-picker-item[data-value=segoe-ui]::before {
+      content: 'Segoe UI';
+      font-family: 'Segoe UI', sans-serif;
+    }
+    .ql-snow .ql-picker.ql-font .ql-picker-label[data-value=sitka-text]::before,
+    .ql-snow .ql-picker.ql-font .ql-picker-item[data-value=sitka-text]::before {
+      content: 'Sitka Text';
+      font-family: 'Sitka Text', serif;
+    }
+    .ql-snow .ql-picker.ql-font .ql-picker-label[data-value=tahoma]::before,
+    .ql-snow .ql-picker.ql-font .ql-picker-item[data-value=tahoma]::before {
+      content: 'Tahoma';
+      font-family: 'Tahoma', sans-serif;
+    }
+    .ql-snow .ql-picker.ql-font .ql-picker-label[data-value=times-new-roman]::before,
+    .ql-snow .ql-picker.ql-font .ql-picker-item[data-value=times-new-roman]::before {
+      content: 'Times New Roman';
+      font-family: 'Times New Roman', serif;
+    }
+    .ql-snow .ql-picker.ql-font .ql-picker-label[data-value=trebuchet-ms]::before,
+    .ql-snow .ql-picker.ql-font .ql-picker-item[data-value=trebuchet-ms]::before {
+      content: 'Trebuchet MS';
+      font-family: 'Trebuchet MS', sans-serif;
+    }
+    .ql-snow .ql-picker.ql-font .ql-picker-label[data-value=verdana]::before,
+    .ql-snow .ql-picker.ql-font .ql-picker-item[data-value=verdana]::before {
+      content: 'Verdana';
+      font-family: 'Verdana', sans-serif;
+    }
+  </style>
+</head>
+<body>
+  <div id="toolbar">
+    <select class="ql-font">
+      <option selected></option>
+      <option value="aptos">Aptos</option>
+      <option value="arial">Arial</option>
+      <option value="arial-black">Arial Black</option>
+      <option value="calibri">Calibri</option>
+      <option value="comic-sans-ms">Comic Sans MS</option>
+      <option value="consolas">Consolas</option>
+      <option value="courier-new">Courier New</option>
+      <option value="georgia">Georgia</option>
+      <option value="impact">Impact</option>
+      <option value="segoe-ui">Segoe UI</option>
+      <option value="sitka-text">Sitka Text</option>
+      <option value="tahoma">Tahoma</option>
+      <option value="times-new-roman">Times New Roman</option>
+      <option value="trebuchet-ms">Trebuchet MS</option>
+      <option value="verdana">Verdana</option>
+    </select>
+    <select class="ql-size">
+      <option value="small">Small</option>
+      <option selected>Normal</option>
+      <option value="large">Large</option>
+      <option value="huge">Huge</option>
+    </select>
+    <button class="ql-bold"></button>
+    <button class="ql-italic"></button>
+    <button class="ql-underline"></button>
+    <button class="ql-list" value="ordered"></button>
+    <button class="ql-list" value="bullet"></button>
+  </div>
+  <div id="editor"></div>
+  <script src="https://cdn.quilljs.com/1.3.7/quill.js"></script>
+  <script>
+    const Font = Quill.import('formats/font');
+    const fontNames = [
+      'aptos', 'arial', 'arial-black', 'calibri', 'comic-sans-ms', 'consolas', 
+      'courier-new', 'georgia', 'impact', 'segoe-ui', 'sitka-text', 'tahoma', 
+      'times-new-roman', 'trebuchet-ms', 'verdana'
+    ];
+    Font.whitelist = fontNames;
+    Quill.register(Font, true);
+
+    const quill = new Quill('#editor', {
+      modules: { toolbar: '#toolbar' },
+      theme: 'snow',
+      placeholder: 'Type here...'
+    });
+    
+    quill.keyboard.addBinding({ key: 9, shiftKey: false }, function(range, context) {
+      if (context.format.list) {
+        quill.format('indent', context.format.indent ? context.format.indent + 1 : 1);
+        return false;
+      }
+    });
+    
+    quill.keyboard.addBinding({ key: 9, shiftKey: true }, function(range, context) {
+      if (context.format.list && context.format.indent) {
+        quill.format('indent', context.format.indent - 1);
+        return false;
+      }
+    });
+
+    let lastFont = null;
+    
+    quill.on('selection-change', function(range) {
+      if (range) {
+        const formats = quill.getFormat(range);
+        if (formats.font) {
+          lastFont = formats.font;
+        }
+      }
+    });
+    
+    quill.keyboard.addBinding({ key: 13 }, function(range, context) {
+      if (context.format.list && lastFont) {
+        setTimeout(() => {
+          const newRange = quill.getSelection();
+          if (newRange) {
+            quill.format('font', lastFont);
+          }
+        }, 1);
+      }
+      return true;
+    });
+
+    quill.on('text-change', function(delta, oldDelta, source) {
+      if (source === 'user' && lastFont) {
+        const range = quill.getSelection();
+        if (range) {
+          const formats = quill.getFormat(range);
+          if (formats.list && !formats.font) {
+            setTimeout(() => {
+              const currentRange = quill.getSelection();
+              if (currentRange) {
+                quill.format('font', lastFont);
+              }
+            }, 1);
+          }
+        }
+      }
+    });
+  </script>
+</body>
+</html>
